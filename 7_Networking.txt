@@ -1,0 +1,30 @@
+In Docker, we create a Docker Network to allow containers to communicate with each other securely using container names, without exposing every container to the outside world.
+
+Container orchestration is used to manage multiple containers running on multiplehosts. Popular container orchestration engines
+    Kubernetes
+    Docker Swarm
+    Elastic Container Services (ECS)
+    Azure Container Instances (ACI)
+    Apache Mesos
+
+
+docker network create app-network
+docker network ls
+docker container inspect d1
+
+
+==>Run PostgreSQL container
+docker run -d --name postgres-db --network app-network -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin123 -e POSTGRES_DB=mydb -v postgres_data:/var/lib/postgresql/data postgres:16
+
+
+docker container inspect mydb
+docker container ls -a
+
+docker run -d --name fastapi-container --network app-network -p 8000:8000 -e DATABASE_URL="postgresql://admin:admin123@postgres-db:5432/mydb" python-api:v1
+
+>>>By having network docker automatically resolve postgress with server name to its current IP address
+This is the first major advantage: automatic service discovery.
+
+
+
+If you use Docker Compose, you usually don't need to manually create a network.

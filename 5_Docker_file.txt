@@ -1,0 +1,87 @@
+docker run -it ubuntu bash
+---run unix commands locally
+
+
+docker run python:3.12-slim /bin/sh
+docker run -dit python:3.12-slim /bin/sh
+docker run -dit python:3.12-slim 
+
+
+docker run -d --name <container_name> <image_name>
+docker container run -dit --name python-cont python:3.12-slim
+docker exec -it python-cont /bin/bash
+
+https://docs.docker.com/reference/dockerfile/
+RUN	Execute build commands.
+CMD	Specify default commands.
+ENTRYPOINT	Specify default executable.
+ENV	Set environment variables.
+EXPOSE	Describe which ports your application is listening on.
+-----------------------------
+FROM python:3.12-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python" ,"app.py"]
+-----------------------------
+docker build -t python-api:v1 .
+docker container run -dit --name python-api-con -p 7000:8000 python-api:v1 
+docker exec -it python-api-con /bin/bash
+http://127.0.0.1:7000/docs
+-----------------------------
+FROM python:3.12-slim
+WORKDIR /app
+COPY cors_FastAPI.py .
+COPY index.html .
+COPY requirements.txt .
+EXPOSE 8000
+RUN pip install --no-cache-dir -r requirements.txt
+CMD ["uvicorn" ,"cors_FastAPI:app", "--host", "0.0.0.0", "--port", "8000"]
+------------------------------
+
+uvicorn cors_FastAPI:app --reload --port 8000
+
+-----------------------------
+FROM scratch
+-----------------------------
+vi Dokerfile
+FROM httpd:2.4.58
+RUN echo "hello"
+RUN touch 1.txt
+-----------------------------
+FROM httpd
+EXPOSE 80
+RUN echo  "<html><body><h1>This is my home page on container  by balwant!</h1></body></html>" > /usr/local/apache2/htdocs/index.html
+-----------------------------
+FROM python:3.12-slim
+WORKDIR /srv
+# dependencies first so this layer is cached until requirements.txt changes
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+# keep the package folder: main.py imports "from app import rules"
+COPY app/ ./app/
+COPY .env .
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--env-file", ".env"]
+---------------------------------------------------
+
+RUN wget https://bsnewpublicaccess.s3.amazonaws.com/spring-petclinic-3.2.0-SNAPSHOT.jar
+RUN git clone https://github.com/spring-projects/spring-petclinic.git && \
+    cd spring-petclinic && \
+    echo ${BRANCH} &&\
+ADD https://bsnewpublicaccess.s3.amazonaws.com/spring-petclinic-3.2.0-SNAPSHOT.jar ./
+CMD ["dontnet","run","Nop.Web.dll","--urls","--urls","http://0.0.0.0:5000"]
+
+
+Questions: 
+I have to download a software from some website. What is the guarantee that the file
+has not been tampered.
+How to verify if the downloaded file is what the software provider published.
+
+>>>  sha256sum software.tar.gz
+We verify software download integrity using SHA-256 checksums and verify authenticity using cryptographic digital signatures.
+
+
+>>Attached vs detached mode: Attached mode is where your terminal will be showing
+stdout, stderr of the container, whereas in detached mode the container runs in the
+background without obstructing terminal.
+Default mode is attached.
+

@@ -1,0 +1,29 @@
+sudo apt update
+
+google "Install Docker script"
+https://get.docker.com/
+curl -fsSL https://get.docker.com -o install-docker.sh
+sh install-docker.sh
+--you will not get server version using below
+docker info
+
+
+---server version will display using below command
+sudo docker info
+---or add user into group docker
+sudo usermod -aG docker $USER
+logout and login back to check services from ubuntu
+
+
+
+sudo systemctl enable --now docker
+sudo systemctl status docker
+
+
+
+
+---Amazon machine
+sudo dnf update -y
+
+cat /etc/group
+ 

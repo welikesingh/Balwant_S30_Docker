@@ -1,22 +1,20 @@
-
 ### CORS example
 What is CORS?
+
 CORS is a browser security mechanism that controls whether a web page from one origin can access resources from another origin.
 
 ## For example:
-Component	HTML frontend	        FastAPI backend
-URL	        http://localhost:5500	http://localhost:8000
-Port	    5500	                8000
-Origin	    Different	            Different
 
+If any one of these components is different, the browser considers it a different origin.
+Frontend	       Backend	        Same origin?
+localhost:5500	   localhost:8000	  No
+localhost:8000	   localhost:8000	  Yes
+127.0.0.1:5500	   localhost:5500	  No
 
 
 uvicorn cors_FastAPI:app --reload --port 8000
 
-
 VS Code, install the Live Server extension, right-click index.html, and select Open with Live Server. The page will typically open at: http://127.0.0.1:5500/index.html
-
-
 
 ## altenatively: 
 python -m http.server 5500

@@ -1,0 +1,114 @@
+Docker image can be found 
+https://hub.docker.com/
+Account: welikesingh/Qcomm123$
+
+
+docker container run <Image>
+docker container run hello-world
+
+
+>> take image alpine and try to run container 
+docker container run -d alpine
+
+docker container run -it alpine /bin/sh
+--inside container
+
+--observe users inside container and outside container(mean docker host machine)
+cat /etc/group
+
+--process inside and outside container
+ps aux
+
+--mount point inside and outside container
+df -h
+
+--network interface inside and outside container
+ip addr
+
+
+docker image ls
+docker container ls
+
+# List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# List Docker images
+docker images
+
+# Build/rebuild images and start all Compose services
+docker compose up -d --build
+
+# Build only the Compose images
+docker compose build
+
+# View container logs
+docker compose logs -f
+
+# Stop and remove Compose containers and images
+docker compose down --rmi all
+
+
+
+# Remove a stopped container
+docker rm <container_name_or_id>
+
+---delete all the containers of this machine
+docker container rm -f $(docker container ls -a -q)
+
+---stop all the containers
+docker container stop $(docker container ls -a -q)
+
+
+#To remove all the images
+docker image rm $(docker image ls -q)
+
+---command to find free tcp port in unix
+netstat -an
+
+
+netstat --lntu
+Option	Meaning
+-l	Show listening sockets only
+-n	Show numerical IP addresses and ports
+-t	Show TCP sockets
+-u	Show UDP sockets
+
+
+# Check SSH port 22
+sudo netstat -lntp | grep 22
+
+docker run -d --name my-nginx -p 8080:80 nginx
+docker container run -d -P nginx
+docker container ls
+
+
+To login into running container
+       docker container exec -it <name/id> /bin/bash
+
+---to go inside container which is already running
+docker exec -it my-nginx /bin/bash
+curl http://0.0.0.0:80/index.html
+
+
+http://<aws public ip>:8080/index.html
+
+
+Excercise 2: create container that runs
+postgresSQL
+mongodb
+quadrantdb
+
+docker run -P --name some-mysql2 -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql
+docker container exec -it some-mysql2 mysql -u root -p
+
+It prompt for password enter: my-secret-pw  which you have specified at time of running
+show databases
+
+--apache
+docker container run --name apache -d -P httpd
+docker container stop apache
+access in browser
+

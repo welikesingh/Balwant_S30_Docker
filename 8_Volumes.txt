@@ -1,0 +1,88 @@
+While creating images we can use this VOLUME instruction to automatically preservedata even if the user doesnot explicitly creates volumes.
+
+Key learning: Docker volumes have an independent lifecycle. Removing a container does not remove its named volumes. Multiple containers can share the same volume, even when mounted at different directory paths.
+
+
+
+
+1. Create and inspect a Docker volume
+docker volume create my-tools
+docker volume ls
+docker volume inspect my-tools
+
+
+
+2. Mount the Docker volume to an Alpine container using -v
+docker container run --name cont1 -d -v my-tools:/tools alpine sleep 1d
+docker container inspect cont1
+
+docker container exec cont1 touch /tools/1.txt
+
+---Login to the Alpine container:
+docker container exec -it cont1 sh
+
+
+>>>3. Mount the same volume to another container at a different path
+docker container run --name cont2 -d -v my-tools:/my-tools alpine sleep 1d
+docker container exec -it cont2 ls -l /my-tools
+
+
+=======================================================================
+>>>https://hub.docker.com/_/mysql
+
+5. Create a dedicated MySQL volume
+docker volume create mysql-data
+
+Important: Do not use the existing my-tools volume as /var/lib/mysql because it already contains 1.txt. MySQL may fail to initialize its database in a non-empty data directory.
+
+
+docker container run -d --name mysqlwithvolCont -P -e MYSQL_ROOT_PASSWORD=rootroot -e MYSQL_DATABASE=emp -e MYSQL_USER=devops -e MYSQL_PASSWORD=devops -v mysql-data:/var/lib/mysql -v my-tools:/my-tools mysql:8.0
+
+docker container inspect mysqlwithvolCont
+
+
+8. Verify shared volume contents
+docker container exec -it mysqlwithvolCont ls /my-tools
+docker container exec -it mysqlwithvolCont ls /var/lib/mysql
+
+9. Login to the MySQL database (emp)
+--Login as the devops user:
+docker container exec -it mysqlwithvolCont mysql -u devops -p emp
+Enter password: devops
+
+CREATE TABLE employee (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    salary DECIMAL(10,2)
+);
+
+INSERT INTO employee VALUES (1, 'Rahul', 50000);
+
+SELECT * FROM employee;
+
+
+
+--Login as the root user:
+docker container exec -it mysqlwithvolCont mysql -u root -p
+Enter password: rootroot
+
+SHOW DATABASES;
+USE emp;
+SELECT * FROM employee;
+
+
+
+
+11. Demonstrate data persistence
+docker container stop mysqlwithvolCont
+
+docker container rm mysqlwithvolCont
+
+docker volume ls
+
+
+Recreate the MySQL container using the same volumes:
+docker container run -d --name mysqlwithvolCont -P -e MYSQL_ROOT_PASSWORD=rootroot -e MYSQL_DATABASE=emp -e MYSQL_USER=devops -e MYSQL_PASSWORD=devops -v mysql-data:/var/lib/mysql -v my-tools:/my-tools mysql:8.0
+
+docker container exec -it mysqlwithvolCont mysql -u devops -p emp
+SELECT * FROM employee;
