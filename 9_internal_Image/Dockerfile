@@ -1,5 +1,5 @@
-#FROM python:3.12-
-FROM python:3.16-rc-slim-trixie
+#FROM python:3.16-rc-slim-trixie
+FROM python:3.14-slim-trixie
 LABEL author="Balwant"
 LABEL project="Learning Demo"
 # Create organization standard group and user
