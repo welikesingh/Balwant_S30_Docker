@@ -36,13 +36,21 @@ docker run aquasec/trivy image python:3.16-rc-alpine
 # Run Trivy against the local Docker image:
 docker image ls
 
+>>Windows
 docker run -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/Library/Caches:/root/.cache/ aquasec/trivy:0.76.2 image python-multistage:v1
+
+>>Ubuntu
+docker run aquasec/trivy image python-multistage:v1
 
 
 # Scan for vulnerabilities and secrets
+>>Windows
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --scanners vuln,secret python-multistage:v1
 
-docker run --rm aquasec/trivy:latest image --scanners vuln,secret --severity HIGH,CRITICAL  python:3.16-rc-alpine 
+>>Ubuntu
+docker run --rm aquasec/trivy:latest image --scanners vuln,secret --severity HIGH,CRITICAL  python-multistage:v1
+
+
 # Added --rm to automatically remove the Trivy container after scanning.
 
 
